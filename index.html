@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MDL Store</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#f3f3f0;
+  --ink:#101114;
+  --muted:#73767d;
+  --line:rgba(0,0,0,.055);
+  --gap:32px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',sans-serif}
+button,input,textarea{font:inherit}
+body{overflow-x:hidden}
+.shell{max-width:1080px;margin:auto;padding:10px 16px 58px}
+
+header{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 0 10px;
+  background:linear-gradient(to bottom,rgba(243,243,240,.98),rgba(243,243,240,.9),rgba(243,243,240,0));
+  backdrop-filter:blur(16px)
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brandMark{width:44px;height:44px;border-radius:14px;background:#111;color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;transform:rotate(-3deg)}
+.brandName{font-size:22px;font-weight:900;letter-spacing:-.8px}
+.iconBtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}
+
+.searchWrap{position:relative;margin:10px 0}
+.searchWrap span{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.42;font-size:19px}
+.searchWrap input{width:100%;border:1px solid var(--line);background:#fff;border-radius:20px;padding:15px 18px 15px 44px;font-size:15px;outline:none}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;font-size:13px;font-weight:800;white-space:nowrap}
+.tab.active{background:#111;color:#fff;border-color:#111}
+
+/* featured */
+.featuredWrap{overflow:hidden;border-radius:30px}
+.featuredTrack{display:flex;transition:transform .38s cubic-bezier(.22,.8,.24,1);touch-action:pan-y}
+.featured{min-width:100%;min-height:270px;padding:28px;position:relative;display:flex;align-items:flex-end;overflow:hidden;cursor:pointer}
+.featured.one{background:linear-gradient(135deg,#dbe7ff,#d9f1ff 48%,#efddff)}
+.featured.two{background:linear-gradient(135deg,#ffe5d2,#ffd4bc 48%,#ffdce9)}
+.featured.three{background:linear-gradient(135deg,#dff2e5,#ccebdc 50%,#dce7ff)}
+.featureContent{position:relative;z-index:2;max-width:65%}
+.kicker{display:inline-flex;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(7px);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.7px}
+.featured h1{margin:16px 0 8px;font-size:44px;line-height:.96;letter-spacing:-2.3px}
+.featured p{margin:0;font-size:15px;line-height:1.48;color:#484d57;font-weight:500}
+.featureMeta{margin-top:14px;display:flex;gap:14px;font-size:11px;font-weight:700;color:#555b66}
+.featureIcon{position:absolute;right:34px;top:43px;width:122px;height:122px;border-radius:29px;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 22px 48px rgba(20,30,60,.13);transform:rotate(-5deg)}
+.fi1{background:linear-gradient(145deg,#111 0 56%,#fff 56%);color:#fff}
+.fi2{background:linear-gradient(145deg,#ff6b3d,#ffb08d);color:#fff}
+.fi3{background:linear-gradient(145deg,#186f4a,#9ed9ba);color:#fff}
+.dots{display:flex;justify-content:center;align-items:center;gap:7px;margin:12px 0 2px;height:10px}
+.dot{width:6px;height:6px;border-radius:999px;background:#c8c8c3;transition:.25s}
+.dot.active{width:26px;background:#111}
+
+.sectionHead{display:flex;justify-content:space-between;align-items:center;margin:18px 0 7px}
+.sectionHead h2{margin:0;font-size:23px;letter-spacing:-1px;font-weight:900}
+.sectionHead span,.textAction{font-size:11px;color:var(--muted);font-weight:700}
+.textAction{border:0;background:transparent;padding:4px 0;color:#111;cursor:pointer}
+
+.cardList{display:flex;flex-direction:column;gap:10px}
+.appCard{
+  display:flex;align-items:center;gap:12px;
+  background:#fff;border:1px solid var(--line);
+  border-radius:20px;padding:14px;
+  box-shadow:0 3px 12px rgba(0,0,0,.035);
+  cursor:pointer;min-height:84px;
+}
+.cardIcon{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;font-size:12px;font-weight:900;flex:0 0 56px;overflow:hidden}
+.cardText{min-width:0}
+.cardText b{display:block;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardText p{margin:4px 0 0;font-size:11px;color:#555a62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardText small{display:block;margin-top:6px;font-size:9px;color:#92959b;font-weight:700}
+.c1{background:linear-gradient(145deg,#dce7ff,#cfd9f5)}
+.c2{background:linear-gradient(145deg,#ffe2eb,#ffcfdc)}
+.c3{background:linear-gradient(145deg,#fff0c6,#ffdf92)}
+.c4{background:linear-gradient(145deg,#ddf5e1,#c4e7ca)}
+.c5{background:linear-gradient(145deg,#ece4ff,#d7ccff)}
+.c6{background:linear-gradient(145deg,#efefef,#dadada)}
+.c7{background:linear-gradient(145deg,#ffe7d6,#ffcdae)}
+.c8{background:linear-gradient(145deg,#dcf3ee,#c7e7df)}
+.c9{background:linear-gradient(145deg,#e2ecff,#bfd0ff)}
+.c10{background:linear-gradient(145deg,#f8e3ff,#e8c7ff)}
+.siteIcon{background:#efefe9;font-size:19px}
+
+.idea{
+  margin:var(--gap) 0 0;border-radius:24px;background:#111;color:#fff;padding:21px 22px;
+  display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;cursor:pointer
+}
+.idea:after{content:"";position:absolute;right:-22px;width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#85c8ff,#d5a8ff);opacity:.5}
+.idea b{font-size:20px;position:relative;z-index:2;font-weight:900}
+.idea span{position:relative;z-index:2;width:36px;height:36px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:20px;font-weight:700}
+
+.secondarySection{margin-top:var(--gap)}
+.railViewport{overflow:hidden}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none;scroll-snap-type:x proximity}
+.rail::-webkit-scrollbar{display:none}
+.rail .appCard{flex:0 0 230px;scroll-snap-align:start}
+.secondarySection.expanded .rail{flex-direction:column;overflow:visible;gap:10px}
+.secondarySection.expanded .rail .appCard{flex:0 0 auto;width:100%}
+
+/* real panel */
+.sheet{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,0);
+  pointer-events:none;
+  transition:background .34s ease;
+}
+.sheet.open{background:rgba(0,0,0,.14);pointer-events:auto}
+.panel{
+  position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:min(100%,760px);height:75vh;overflow:auto;
+  background:#fff;border-radius:30px 30px 0 0;
+  padding:10px 22px calc(28px + env(safe-area-inset-bottom));
+  opacity:0;pointer-events:none;
+}
+.sheet.ready .panel{opacity:1;pointer-events:auto}
+
+.handle{width:38px;height:4px;border-radius:99px;background:#d7d7db;margin:0 auto 18px}
+.panelHero{display:flex;align-items:flex-start;gap:15px}
+.bigIcon{width:80px;height:80px;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:900;flex:0 0 80px}
+.panelTitle h2{font-size:30px;line-height:1.02;letter-spacing:-1.4px;margin:0;font-weight:900}
+.panelSub{font-size:12px;color:var(--muted);margin-top:4px}
+.panelDesc{font-size:15px;line-height:1.6;color:#444950;margin:20px 0 16px}
+.identity{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.identityBlock{background:#f6f6f2;border-radius:16px;padding:13px}
+.identityBlock span{display:block;font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.identityBlock b{display:block;margin-top:5px;font-size:13px;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+.metric{background:#f6f6f2;border-radius:17px;padding:14px 10px;text-align:center}
+.metric strong{display:block;font-size:19px;font-weight:900}
+.metric span{font-size:9px;color:var(--muted);font-weight:700}
+.ratingBlock,.commentsBlock{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.ratingBlock h3,.commentsBlock h3{margin:0 0 10px;font-size:16px;font-weight:900}
+.stars{display:flex;gap:7px}
+.star{border:0;background:transparent;padding:0;font-size:29px;line-height:1;color:#cfcfca}
+.star.active{color:#111}
+.commentComposer{display:flex;gap:8px;align-items:flex-end}
+.commentComposer textarea{flex:1;min-height:70px;max-height:130px;resize:vertical;border:1px solid var(--line);border-radius:16px;padding:12px 13px;font-size:12px;outline:none}
+.commentSend{width:42px;height:42px;border:0;border-radius:50%;background:#111;color:#fff;font-size:17px;font-weight:900;flex:0 0 42px}
+.comment{padding:11px 0;border-top:1px solid var(--line)}
+.comment:first-child{border-top:0}
+.comment b{font-size:11px}
+.comment p{margin:4px 0 0;font-size:11px;color:#555a62;line-height:1.45}
+
+/* morph element: this IS the card becoming the panel */
+.morph{
+  position:fixed;z-index:140;background:#fff;border:1px solid var(--line);
+  box-shadow:0 3px 12px rgba(0,0,0,.035);
+  overflow:hidden;pointer-events:none;
+}
+.morph .morphHandle{
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:38px;height:4px;border-radius:99px;background:#d7d7db;
+  opacity:0;
+}
+.morph .morphHero{
+  position:absolute;display:flex;align-items:flex-start;gap:12px;
+}
+.morph .morphIcon{
+  width:56px;height:56px;border-radius:15px;display:grid;place-items:center;
+  font-size:12px;font-weight:900;flex:0 0 56px;
+}
+.morph .morphTitle{
+  min-width:0;
+  position:relative;
+  min-height:51px;
+}
+.morph .morphTitle b{
+  display:block;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.morph .morphTitle p{
+  margin:4px 0 0;font-size:11px;color:#555a62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.morph .morphTitle small{
+  display:block;
+  position:absolute;
+  left:0;
+  top:39px;
+  margin:0;
+  font-size:9px;
+  color:#92959b;
+  font-weight:700;
+  white-space:nowrap;
+}
+.morphDetails{
+  position:absolute;left:22px;right:22px;top:128px;
+  opacity:0;transform:translateY(12px);
+}
+.morphDetails .panelDesc{margin-top:0}
+.morph.is-panel .morphHandle{opacity:1}
+.morph.is-panel .morphDetails{opacity:1;transform:translateY(0)}
+.morph.is-panel .morphHero{gap:15px}
+.morph.is-panel .morphIcon{width:80px;height:80px;border-radius:20px;font-size:14px;flex-basis:80px}
+.morph.is-panel .morphTitle b{font-size:30px;letter-spacing:-1.4px}
+.morph.is-panel .morphTitle p{font-size:12px;color:var(--muted);margin-top:4px}
+.morph.is-panel .morphTitle small{display:block;opacity:0}
+
+.toast{position:fixed;left:50%;bottom:23px;transform:translateX(-50%);background:#111;color:#fff;border-radius:999px;padding:11px 15px;font-size:11px;font-weight:800;opacity:0;transition:.25s;z-index:200}
+.toast.show{opacity:1;bottom:32px}
+
+@media(max-width:560px){
+  .shell{padding:8px 13px 48px}
+  .featured{min-height:250px;padding:22px}
+  .featureContent{max-width:70%}
+  .featured h1{font-size:39px}
+  .featured p{font-size:13px}
+  .featureIcon{width:92px;height:92px;border-radius:23px;right:18px;top:33px;font-size:16px}
+  .sectionHead h2{font-size:22px}
+  .rail .appCard{flex-basis:230px}
+}
+</style>
+
+<style>
+/* FIX: the idea panel must be completely hidden until requested */
+#ideaSheet .ideaPanel{
+  opacity:1;
+  pointer-events:auto;
+  transform:translate(-50%,104%);
+  transition:transform .42s cubic-bezier(.22,.8,.24,1);
+}
+#ideaSheet.open .ideaPanel{
+  transform:translate(-50%,0);
+}
+#ideaSheet:not(.open){
+  background:rgba(0,0,0,0);
+  pointer-events:none;
+}
+</style>
+
+
+<style>
+.panelTitle{
+  min-width:0;
+  flex:1;
+}
+.panelPitch{
+  margin:6px 0 0;
+  font-size:13px;
+  line-height:1.4;
+  color:#555a62;
+  font-weight:500;
+  max-width:520px;
+}
+
+.morph .morphTitle{
+  min-width:0;
+  flex:1;
+  position:relative;
+  min-height:56px;
+  overflow:visible;
+}
+.morph .morphTitle p{
+  margin:4px 0 0;
+  color:#555a62;
+  font-weight:500;
+  white-space:normal;
+  overflow:hidden;
+  text-overflow:clip;
+  line-height:1.4;
+  max-height:16px;
+}
+.morph.is-panel .morphTitle p{
+  max-height:46px;
+}
+</style>
+
+
+<style>
+/* --- Logo + titre en haut, pitch sous l'ensemble --- */
+.panelHero{
+  display:block !important;
+}
+.panelHeroTop{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.panelTitle{
+  flex:1;
+  min-width:0;
+}
+.panelPitch{
+  margin:16px 0 0 !important;
+  width:100%;
+  max-width:none !important;
+  font-size:13px;
+  line-height:1.45;
+  color:#555a62;
+  font-weight:500;
+}
+
+/* Le morph garde trois éléments distincts :
+   logo, titre, pitch. Le pitch traverse progressivement
+   la largeur et descend sous le logo. */
+.morph .morphHero{
+  display:block !important;
+  position:absolute;
+}
+.morph .morphTop{
+  position:absolute;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  left:0;
+  top:0;
+  width:100%;
+}
+.morph .morphTitle{
+  flex:1;
+  min-width:0;
+  min-height:0 !important;
+}
+.morph .morphTitle p{
+  display:none !important;
+}
+.morph .morphPitch{
+  position:absolute;
+  margin:0;
+  color:#555a62;
+  font-weight:500;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  line-height:15px;
+  font-size:11px;
+  left:68px;
+  right:0;
+  top:34px;
+  max-height:16px;
+}
+</style>
+
+
+<style>
+.panelHeroTop{display:flex!important;align-items:center!important;gap:15px!important}
+.panelTitle h2{margin:0}
+.panelRating{margin-top:6px;font-size:12px;line-height:1;font-weight:800;color:#222}
+.panelPitch{margin-top:16px!important;width:100%!important}
+.morphRating{margin-top:4px;font-size:9px;line-height:1;font-weight:800;color:#222;white-space:nowrap}
+.morph .morphPitch{left:0;right:0;top:72px}
+</style>
+
+
+<style id="layout-fix-final">
+/* Final hierarchy: logo left; title + average rating to its right; pitch below the icon. */
+.panelHero{display:block!important;}
+.panelHeroTop{display:flex!important;align-items:center!important;gap:15px!important;}
+.panelTitle{flex:1!important;min-width:0!important;}
+.panelTitle h2{margin:0!important;font-size:30px!important;line-height:1.02!important;font-weight:900!important;}
+.panelRating{margin-top:7px!important;font-size:13px!important;line-height:1!important;font-weight:800!important;color:#222!important;}
+.panelPitch{margin:16px 0 0!important;width:100%!important;max-width:none!important;font-size:13px!important;line-height:1.45!important;color:#555a62!important;font-weight:500!important;}
+
+/* Morph uses the same hierarchy from card to panel. */
+.morph .morphHero{display:block!important;position:absolute!important;}
+.morph .morphTop{position:absolute!important;left:0!important;top:0!important;width:100%!important;display:flex!important;align-items:center!important;gap:12px!important;}
+.morph .morphTitle{flex:1!important;min-width:0!important;position:relative!important;min-height:56px!important;}
+.morph .morphTitle p{display:none!important;}
+.morphRating{margin-top:4px!important;font-size:9px;line-height:1;font-weight:800;color:#222;white-space:nowrap;}
+.morph .morphPitch{position:absolute!important;left:0;right:0;top:72px;margin:0!important;color:#555a62!important;font-weight:500!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap;line-height:15px;font-size:11px;max-height:16px;}
+</style>
+
+
+<style>
+/* Anti-sauts : les mêmes textes gardent des métriques compatibles aux deux extrémités. */
+.morph .morphTitle b{
+  font-size:14px;line-height:16.8px;letter-spacing:0;font-weight:900;
+  transform-origin:left top;
+}
+.morphRating{
+  margin-top:7px!important;font-size:13px!important;line-height:13px!important;
+  font-weight:800!important;color:#222!important;white-space:nowrap;opacity:0;
+}
+.morph .morphTitle small{
+  top:39px;font-size:9px;line-height:11px;
+}
+.morph .morphPitch{
+  position:absolute;margin:0;color:#555a62;font-weight:500;overflow:hidden;text-overflow:ellipsis;
+  left:68px;right:0;top:21px;
+  font-size:11px;line-height:13.2px;max-height:14px;white-space:nowrap;
+}
+.panelTitle h2{font-size:30px!important;line-height:30.6px!important;letter-spacing:-1.4px!important;}
+.panelRating{margin-top:7px!important;font-size:13px!important;line-height:13px!important;}
+.panelPitch{margin-top:16px!important;font-size:13px!important;line-height:18.85px!important;}
+</style>
+
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3f3f0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MDL Store">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><div class="brandMark">M</div><div class="brandName">MDL Store</div></div>
+  <button class="iconBtn" onclick="toast('Notifications activées')">◉</button>
+</header>
+
+<div class="featuredWrap" id="featuredWrap">
+  <div class="featuredTrack" id="featuredTrack">
+    <section class="featured one"><div class="featureContent"><span class="kicker">À la une</span><h1>Loop</h1><p>Le jeu grandeur nature qui transforme le lycée en terrain de jeu.</p><div class="featureMeta"><span>Appli MDL</span><span>1 248 ouvertures</span></div></div><div class="featureIcon fi1">LOOP</div></section>
+    <section class="featured two"><div class="featureContent"><span class="kicker">À la une</span><h1>SIIZ</h1><p>Une messagerie où la proximité change la taille des conversations.</p><div class="featureMeta"><span>Appli partenaire</span><span>389 ouvertures</span></div></div><div class="featureIcon fi2">SIIZ</div></section>
+    <section class="featured three"><div class="featureContent"><span class="kicker">À la une</span><h1>Café</h1><p>Une adresse locale à découvrir directement depuis le MDL Store.</p><div class="featureMeta"><span>Site partenaire</span><span>148 ouvertures</span></div></div><div class="featureIcon fi3">CAFÉ</div></section>
+  </div>
+</div>
+<div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+
+
+<div class="searchWrap"><span>⌕</span><input id="search" placeholder="Rechercher une app ou un site" oninput="renderMDL()"></div>
+<div class="tabs">
+  <button class="tab active" data-filter="game">Jeux</button>
+  <button class="tab active" data-filter="service">Services</button>
+</div>
+
+<div class="sectionHead"><h2>Applis MDL</h2><span id="count"></span></div>
+<div class="cardList" id="mdlList"></div>
+
+<section class="idea" onclick="openIdea()"><b>Une idée d’app ?</b><span>+</span></section>
+
+<section class="secondarySection" id="partners">
+  <div class="sectionHead"><h2>Applis partenaires</h2><button class="textAction" onclick="toggleRail('partners',this)">Tout voir</button></div>
+  <div class="railViewport"><div class="rail" id="partnerRail"></div></div>
+</section>
+
+<section class="secondarySection" id="sites">
+  <div class="sectionHead"><h2>Sites partenaires</h2><button class="textAction" onclick="toggleRail('sites',this)">Tout voir</button></div>
+  <div class="railViewport"><div class="rail" id="siteRail"></div></div>
+</section>
+</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="panel" id="panel"></div>
+</div>
+
+<div class="sheet" id="ideaSheet" onclick="if(event.target===this)closeIdea()">
+  <div class="panel ideaPanel">
+    <div class="handle"></div>
+    <div class="panelHero"><div class="panelTitle"><h2>Ton idée</h2><div class="panelSub">Décris-la en quelques mots.</div></div></div>
+    <textarea style="width:100%;min-height:160px;margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:15px;font-size:14px;resize:vertical" placeholder="J’aimerais une application qui…"></textarea>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const mdlApps=[
+{name:"Loop",cat:"game",tag:"Jeu",cls:"c1",desc:"Transforme le lycée en terrain de jeu.",views:1248,owner:"MDL",creators:"Yannick D.",rating:4.7,comments:18},
+{name:"Pink Rabbit",cat:"service",tag:"Service",cls:"c2",desc:"Un QR code, une nouvelle découverte à chaque scan.",views:936,owner:"MDL",creators:"Yannick D.",rating:4.5,comments:12},
+{name:"CHUT.E",cat:"service",tag:"Lecture",cls:"c5",desc:"Des microfictions courtes à lire et partager.",views:682,owner:"MDL",creators:"Yannick D.",rating:4.8,comments:9},
+{name:"Class Royale",cat:"game",tag:"Jeu",cls:"c3",desc:"Classes, cartes et défis au lycée.",views:771,owner:"MDL",creators:"Yannick D. · Élèves",rating:4.6,comments:21},
+{name:"P.",cat:"service",tag:"Service",cls:"c4",desc:"Le matching logement entre étudiants.",views:415,owner:"MDL",creators:"Yannick D.",rating:4.4,comments:7},
+{name:"Jury",cat:"service",tag:"Service",cls:"c6",desc:"Évaluer, voter et afficher les résultats.",views:529,owner:"MDL",creators:"Yannick D.",rating:4.3,comments:11}
+];
+const partnerApps=[
+{name:"SIIZ",cls:"c7",desc:"Messagerie géolocalisée",views:389,owner:"Yannick D.",creators:"Yannick D.",rating:4.6,comments:10},
+{name:"Zèbre",cls:"c8",desc:"Application partenaire",views:211,owner:"Collectif Zèbre",creators:"Collectif Zèbre",rating:4.2,comments:5},
+{name:"WeekUp",cls:"c9",desc:"Organiser la semaine autrement",views:174,owner:"Partenaire",creators:"Équipe WeekUp",rating:4.1,comments:3},
+{name:"GOAT",cls:"c10",desc:"Projet partenaire",views:132,owner:"Partenaire",creators:"Équipe GOAT",rating:4.0,comments:2}
+];
+const sites=[
+{name:"Café des Minimes",desc:"Site partenaire",views:148,owner:"Partenaire",creators:"Partenaire"},
+{name:"Association partenaire",desc:"Vie locale et projets",views:96,owner:"Partenaire",creators:"Partenaire"},
+{name:"Atelier Océan",desc:"Création locale",views:74,owner:"Partenaire",creators:"Partenaire"},
+{name:"Navire des Métiers",desc:"Découvrir les métiers",views:63,owner:"Partenaire",creators:"Partenaire"}
+];
+
+let currentFilters=new Set(["game","service"]);
+let activeSource=null;
+let activeData=null;
+let busy=false;
+
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.onclick=()=>{
+    const f=btn.dataset.filter;
+    if(currentFilters.has(f)){
+      currentFilters.delete(f);
+      btn.classList.remove("active");
+    }else{
+      currentFilters.add(f);
+      btn.classList.add("active");
+    }
+    renderMDL();
+  };
+});
+
+function fmtViews(n){return n.toLocaleString("fr-FR")+" ouvertures"}
+
+function cardHTML(a,type){
+  const site=type==="site";
+  return `
+  <div class="appCard" data-name="${a.name}" data-type="${type}">
+    <div class="cardIcon ${site?"siteIcon":a.cls||""}">${site?"↗":a.name.substring(0,4)}</div>
+    <div class="cardText">
+      <b>${a.name}</b>
+      <p>${a.desc}</p>
+      <small>${type==="mdl"?(a.tag+" · "):""}${fmtViews(a.views)}</small>
+    </div>
+  </div>`;
+}
+function wire(root){root.querySelectorAll(".appCard").forEach(el=>el.onclick=()=>openCard(el))}
+function renderMDL(){
+  const q=document.getElementById("search").value.toLowerCase().trim();
+  const list=mdlApps.filter(a=>a.name.toLowerCase().includes(q)&&currentFilters.has(a.cat));
+  mdlList.innerHTML=list.map(a=>cardHTML(a,"mdl")).join("");
+  count.textContent=list.length+" apps"; wire(mdlList);
+}
+function renderPartners(){partnerRail.innerHTML=partnerApps.map(a=>cardHTML(a,"partner")).join("");wire(partnerRail)}
+function renderSites(){siteRail.innerHTML=sites.map(a=>cardHTML(a,"site")).join("");wire(siteRail)}
+
+function dataFor(el){
+  const t=el.dataset.type,n=el.dataset.name;
+  if(t==="mdl")return {...mdlApps.find(x=>x.name===n),type:t};
+  if(t==="partner")return {...partnerApps.find(x=>x.name===n),type:t};
+  return {...sites.find(x=>x.name===n),type:t,rating:0,comments:0,cls:"siteIcon"};
+}
+function typeLabel(a){return a.type==="mdl"?"Appli MDL":a.type==="partner"?"Appli partenaire":"Site partenaire"}
+
+function detailsHTML(a){
+  return `
+    <div class="identity">
+
+      <div class="identityBlock"><span>Propriétaire</span><b>${a.owner||"MDL"}</b></div>
+      <div class="identityBlock"><span>Créateur${(a.creators||"").includes("·")?"s":""}</span><b>${a.creators||"—"}</b></div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><strong>${(a.views||0).toLocaleString("fr-FR")}</strong><span>OUVERTURES</span></div>
+      <div class="metric"><strong>${a.comments||0}</strong><span>COMMENTAIRES</span></div>
+    </div>
+    ${a.type==="site"?"":`
+    <div class="ratingBlock">
+      <h3>Noter cette application</h3>
+      <div class="stars">${[1,2,3,4,5].map(n=>`<button class="star" onclick="rate(${n})">★</button>`).join("")}</div>
+    </div>`}
+    <div class="commentsBlock">
+      <h3>Commentaires</h3>
+      <div class="commentComposer"><textarea id="commentInput" placeholder="Laisser un commentaire…"></textarea><button class="commentSend" onclick="addComment()">↑</button></div>
+      <div id="commentList">
+        <div class="comment"><b>Utilisateur MDL</b><p>Très simple à utiliser.</p></div>
+        <div class="comment"><b>Élève</b><p>Bonne idée, l’interface est claire.</p></div>
+      </div>
+    </div>`;
+}
+
+function panelHTML(a){
+  return `
+    <div class="handle"></div>
+    <div class="panelHero">
+      <div class="panelHeroTop">
+        <div class="bigIcon ${a.type==="site"?"siteIcon":a.cls||""}">${a.type==="site"?"↗":a.name.substring(0,4)}</div>
+        <div class="panelTitle">
+          <h2>${a.name}</h2>
+          <div class="panelRating">★ ${a.rating}/5</div>
+        </div>
+      </div>
+      <p class="panelPitch">${a.desc}</p>
+    </div>
+    ${detailsHTML(a)}`;
+}
+
+function morphHTML(a){
+  return `
+    <div class="morphHandle"></div>
+    <div class="morphHero">
+      <div class="morphTop">
+        <div class="morphIcon ${a.type==="site"?"siteIcon":a.cls||""}">${a.type==="site"?"↗":a.name.substring(0,4)}</div>
+        <div class="morphTitle">
+          <b>${a.name}</b>
+          <div class="morphRating">★ ${a.rating}/5</div>
+          <small>${a.type==="mdl"?(a.tag+" · "):""}${fmtViews(a.views)}</small>
+        </div>
+      </div>
+      <p class="morphPitch">${a.desc}</p>
+    </div>
+    <div class="morphDetails">${detailsHTML(a)}</div>`;
+}
+
+function targetPanelRect(){
+  const panel=document.getElementById("panel");
+  const r=panel.getBoundingClientRect();
+  return {left:r.left,top:r.top,width:r.width,height:r.height};
+}
+
+function setMorphCardState(morph,rect){
+  morph.style.left=rect.left+"px";
+  morph.style.top=rect.top+"px";
+  morph.style.width=rect.width+"px";
+  morph.style.height=rect.height+"px";
+  morph.style.borderRadius="20px";
+  const hero=morph.querySelector(".morphHero");
+  hero.style.left="14px";hero.style.top="14px";
+  hero.style.width=(rect.width-28)+"px";
+  hero.style.height="56px";
+}
+
+function setMorphPanelState(morph,rect){
+  morph.style.left=rect.left+"px";
+  morph.style.top=rect.top+"px";
+  morph.style.width=rect.width+"px";
+  morph.style.height=rect.height+"px";
+  morph.style.borderRadius="30px 30px 0 0";
+  const hero=morph.querySelector(".morphHero");
+  hero.style.left="22px";hero.style.top="32px";
+  hero.style.width=(rect.width-44)+"px";
+  hero.style.height="176px";
+}
+
+
+const MORPH_DURATION = 680;
+const MORPH_EASE = "cubic-bezier(.22,.8,.24,1)";
+
+async function openCard(el){
+  if(busy)return;
+  busy=true;
+  activeSource=el;
+  activeData=dataFor(el);
+
+  const sheet=document.getElementById("sheet");
+  const panel=document.getElementById("panel");
+  panel.innerHTML=panelHTML(activeData);
+
+  const start=el.getBoundingClientRect();
+
+  // Put the real panel in its final geometry, but keep it invisible.
+  panel.style.opacity="0";
+  panel.style.pointerEvents="none";
+  sheet.classList.add("open");
+
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  const end=targetPanelRect();
+  const realIdentity=panel.querySelector(".identity");
+  const detailsTop=realIdentity ? (realIdentity.getBoundingClientRect().top-end.top) : 170;
+
+  // Exact final geometry of the real pitch. This removes the last-frame jump:
+  // the morph ends at the precise coordinates where the real panel pitch already sits.
+  const realPitch=panel.querySelector(".panelPitch");
+  const realPitchRect=realPitch.getBoundingClientRect();
+  const finalHeroLeft=22;
+  const finalHeroTop=32;
+  const finalPitchLeft=realPitchRect.left - end.left - finalHeroLeft;
+  const finalPitchTop=realPitchRect.top - end.top - finalHeroTop;
+  const finalPitchWidth=realPitchRect.width;
+
+  const morph=document.createElement("div");
+  morph.className="morph";
+  morph.innerHTML=morphHTML(activeData);
+  document.body.appendChild(morph);
+  setMorphCardState(morph,start);
+  morph.querySelector(".morphDetails").style.top=detailsTop+"px";
+
+  el.style.visibility="hidden";
+
+  // One single forward motion. No hidden sheet opening/closing in between.
+  morph.classList.add("is-panel");
+  const anim=morph.animate([
+    {
+      left:start.left+"px",top:start.top+"px",width:start.width+"px",height:start.height+"px",
+      borderRadius:"20px",boxShadow:"0 3px 12px rgba(0,0,0,.035)"
+    },
+    {
+      left:end.left+"px",top:end.top+"px",width:end.width+"px",height:end.height+"px",
+      borderRadius:"30px 30px 0 0",boxShadow:"0 -20px 70px rgba(0,0,0,.18)"
+    }
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  const hero=morph.querySelector(".morphHero");
+  hero.animate([
+    {left:"14px",top:"14px",width:(start.width-28)+"px",height:"56px"},
+    {left:"22px",top:"32px",width:(end.width-44)+"px",height:"176px"}
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  morph.querySelector(".morphIcon").animate([
+    {
+      width:"56px",height:"56px",flexBasis:"56px",
+      minWidth:"56px",maxWidth:"56px",
+      borderRadius:"15px",fontSize:"12px"
+    },
+    {
+      width:"80px",height:"80px",flexBasis:"80px",
+      minWidth:"80px",maxWidth:"80px",
+      borderRadius:"20px",fontSize:"14px"
+    }
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  morph.querySelector(".morphTitle b").animate([
+    {fontSize:"14px",lineHeight:"16.8px",letterSpacing:"0px"},
+    {fontSize:"30px",lineHeight:"30.6px",letterSpacing:"-1.4px"}
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  // La note n'est jamais substituée à un autre texte : elle apparaît en fondu, sans déplacer le titre.
+  morph.querySelector(".morphRating").animate([
+    {opacity:0},
+    {opacity:.22,offset:.28},
+    {opacity:.72,offset:.68},
+    {opacity:1}
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  morph.querySelector(".morphPitch").animate([
+    {
+      left:"68px",top:"21px",width:(start.width-28-68)+"px",
+      fontSize:"11px",lineHeight:"13.2px",maxHeight:"14px",whiteSpace:"normal"
+    },
+    {
+      left:finalPitchLeft+"px",top:finalPitchTop+"px",width:finalPitchWidth+"px",
+      fontSize:"13px",lineHeight:"18.85px",maxHeight:"58px",whiteSpace:"normal"
+    }
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  morph.querySelector(".morphTitle small").animate(
+    [
+      {opacity:1},
+      {opacity:.72,offset:.28},
+      {opacity:.22,offset:.68},
+      {opacity:0}
+    ],
+    {duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"}
+  );
+  morph.querySelector(".morphHandle").animate(
+    [{opacity:0},{opacity:0,offset:.18},{opacity:1}],
+    {duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"}
+  );
+  morph.querySelector(".morphDetails").animate([
+    {opacity:0,transform:"translateY(12px)"},
+    {opacity:0,transform:"translateY(12px)",offset:.18},
+    {opacity:1,transform:"translateY(0)"}
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  await anim.finished;
+panel.style.opacity="1";
+  panel.style.pointerEvents="auto";
+  sheet.classList.add("ready");
+  await new Promise(r=>requestAnimationFrame(r));
+
+  morph.remove();
+  busy=false;
+}
+
+async function closeSheet(){
+  if(busy||!activeSource)return;
+  busy=true;
+
+  const sheet=document.getElementById("sheet");
+  const panel=document.getElementById("panel");
+  const pRect=panel.getBoundingClientRect();
+  const start={left:pRect.left,top:pRect.top,width:pRect.width,height:pRect.height};
+  const end=activeSource.getBoundingClientRect();
+  const realIdentity=panel.querySelector(".identity");
+  const detailsTop=realIdentity ? (realIdentity.getBoundingClientRect().top-start.top) : 170;
+
+  const realPitch=panel.querySelector(".panelPitch");
+  const realPitchRect=realPitch.getBoundingClientRect();
+  const startHeroLeft=22;
+  const startHeroTop=32;
+  const startPitchLeft=realPitchRect.left - start.left - startHeroLeft;
+  const startPitchTop=realPitchRect.top - start.top - startHeroTop;
+  const startPitchWidth=realPitchRect.width;
+
+  const morph=document.createElement("div");
+  morph.className="morph is-panel";
+  morph.innerHTML=morphHTML(activeData);
+  document.body.appendChild(morph);
+  setMorphPanelState(morph,start);
+  morph.querySelector(".morphDetails").style.top=detailsTop+"px";
+// Hide real panel only after clone is in exact same place.
+  panel.style.opacity="0";
+  panel.style.pointerEvents="none";
+  sheet.classList.remove("ready");
+
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+
+  const anim=morph.animate([
+    {
+      left:start.left+"px",top:start.top+"px",width:start.width+"px",height:start.height+"px",
+      borderRadius:"30px 30px 0 0",boxShadow:"0 -20px 70px rgba(0,0,0,.18)"
+    },
+    {
+      left:end.left+"px",top:end.top+"px",width:end.width+"px",height:end.height+"px",
+      borderRadius:"20px",boxShadow:"0 3px 12px rgba(0,0,0,.035)"
+    }
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  const hero=morph.querySelector(".morphHero");
+  hero.animate([
+    {left:"22px",top:"32px",width:(start.width-44)+"px",height:"176px"},
+    {left:"14px",top:"14px",width:(end.width-28)+"px",height:"56px"}
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  morph.querySelector(".morphIcon").animate([
+    {
+      width:"80px",height:"80px",flexBasis:"80px",
+      minWidth:"80px",maxWidth:"80px",
+      borderRadius:"20px",fontSize:"14px"
+    },
+    {
+      width:"56px",height:"56px",flexBasis:"56px",
+      minWidth:"56px",maxWidth:"56px",
+      borderRadius:"15px",fontSize:"12px"
+    }
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  morph.querySelector(".morphTitle b").animate([
+    {fontSize:"30px",lineHeight:"30.6px",letterSpacing:"-1.4px"},
+    {fontSize:"14px",lineHeight:"16.8px",letterSpacing:"0px"}
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  morph.querySelector(".morphRating").animate([
+    {opacity:1},
+    {opacity:.72,offset:.32},
+    {opacity:.22,offset:.72},
+    {opacity:0}
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  morph.querySelector(".morphPitch").animate([
+    {
+      left:startPitchLeft+"px",top:startPitchTop+"px",width:startPitchWidth+"px",
+      fontSize:"13px",lineHeight:"18.85px",maxHeight:"58px",whiteSpace:"normal"
+    },
+    {
+      left:"68px",top:"21px",width:(end.width-28-68)+"px",
+      fontSize:"11px",lineHeight:"13.2px",maxHeight:"14px",whiteSpace:"normal"
+    }
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  morph.querySelector(".morphTitle small").animate(
+    [
+      {opacity:0},
+      {opacity:.22,offset:.32},
+      {opacity:.72,offset:.72},
+      {opacity:1}
+    ],
+    {duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"}
+  );
+  morph.querySelector(".morphHandle").animate(
+    [{opacity:1},{opacity:0,offset:.82},{opacity:0}],
+    {duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"}
+  );
+  morph.querySelector(".morphDetails").animate([
+    {opacity:1,transform:"translateY(0)"},
+    {opacity:0,transform:"translateY(12px)",offset:.82},
+    {opacity:0,transform:"translateY(12px)"}
+  ],{duration:MORPH_DURATION,easing:MORPH_EASE,fill:"forwards"});
+
+  sheet.classList.remove("open");
+  await anim.finished;
+
+  morph.remove();
+  activeSource.style.visibility="";
+  activeSource=null;activeData=null;
+  panel.innerHTML="";
+  busy=false;
+}
+
+function toggleRail(id,btn){
+  const section=document.getElementById(id),rail=section.querySelector(".rail"),cards=[...rail.querySelectorAll(".appCard")];
+  const first=cards.map(c=>c.getBoundingClientRect());
+  const expanding=!section.classList.contains("expanded");
+  section.classList.toggle("expanded",expanding);
+  btn.textContent=expanding?"Réduire":"Tout voir";
+
+  requestAnimationFrame(()=>{
+    const last=cards.map(c=>c.getBoundingClientRect());
+    cards.forEach((c,i)=>{
+      const dx=first[i].left-last[i].left,dy=first[i].top-last[i].top;
+      const sx=first[i].width/last[i].width,sy=first[i].height/last[i].height;
+      c.style.transition="none";
+      c.style.transformOrigin="top left";
+      c.style.transform=`translate(${dx}px,${dy}px) scale(${sx},${sy})`;
+    });
+    rail.getBoundingClientRect();
+    requestAnimationFrame(()=>{
+      cards.forEach(c=>{
+        c.style.transition="transform .62s cubic-bezier(.22,.8,.24,1)";
+        c.style.transform="translate(0,0) scale(1,1)";
+      });
+      setTimeout(()=>cards.forEach(c=>{c.style.transition="";c.style.transform="";c.style.transformOrigin=""}),650);
+    });
+  });
+}
+
+function rate(n){
+  document.querySelectorAll(".star").forEach((s,i)=>s.classList.toggle("active",i<n));
+  toast("Note enregistrée : "+n+"/5");
+}
+function addComment(){
+  const input=document.getElementById("commentInput");
+  if(!input||!input.value.trim())return;
+  const d=document.createElement("div");d.className="comment";d.innerHTML="<b>Vous</b><p></p>";
+  d.querySelector("p").textContent=input.value.trim();
+  document.getElementById("commentList").prepend(d);input.value="";toast("Commentaire ajouté");
+}
+function openIdea(){document.getElementById("ideaSheet").classList.add("open")}
+function closeIdea(){document.getElementById("ideaSheet").classList.remove("open")}
+
+let slide=0,startX=0,dx=0;
+const track=document.getElementById("featuredTrack"),wrap=document.getElementById("featuredWrap"),dots=[...document.querySelectorAll(".dot")];
+function go(i){slide=Math.max(0,Math.min(2,i));track.style.transform=`translateX(-${slide*100}%)`;dots.forEach((d,n)=>d.classList.toggle("active",n===slide))}
+wrap.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;dx=0},{passive:true});
+wrap.addEventListener("touchmove",e=>dx=e.touches[0].clientX-startX,{passive:true});
+wrap.addEventListener("touchend",()=>{if(dx<-45)go(slide+1);if(dx>45)go(slide-1)});
+dots.forEach((d,i)=>d.onclick=()=>go(i));
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove("show"),2000)}
+
+renderMDL();renderPartners();renderSites();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:" && !location.href.startsWith("content:")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
+<style>
+.morph,
+.morph *{
+  transition:none !important;
+}
+.morphPitch{
+  overflow:hidden !important;
+  text-overflow:clip !important;
+}
+</style>
+
+<style>
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+</style>
+
+<style>
+/* Fiche appli : les 4 boutons d'information sont tous alignés à gauche */
+.identity .infoBox,
+.identity > div,
+.metrics .metric{
+  text-align:left !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+}
+.metrics .metric strong,
+.metrics .metric span,
+.identity strong,
+.identity span{
+  text-align:left !important;
+  width:100%;
+}
+</style>
+
+<style>
+/* Plus d'espace au-dessus et en dessous du bloc À la une */
+.featuredWrap{
+  margin-top:28px !important;
+}
+.dots{
+  margin-bottom:32px !important;
+}
+</style>
+
+<style>
+/* Même respiration avant les trois grands titres */
+#mdlList + .sectionHead,
+.tabs + .sectionHead{
+  margin-top:32px !important;
+}
+</style>
+
+<style>
+.tabs{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  width:100% !important;
+  gap:12px !important;
+}
+.tabs .tab{
+  width:100% !important;
+  min-width:0 !important;
+}
+</style>
