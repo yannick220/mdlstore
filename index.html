@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MDL Store</title>
+<title>MDL APP STORE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
@@ -396,7 +396,7 @@ header{
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MDL Store">
+<meta name="apple-mobile-web-app-title" content="MDL APP STORE">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
 </head>
@@ -404,15 +404,20 @@ header{
 <body>
 <div class="shell">
 <header>
-  <div class="brand"><div class="brandMark">M</div><div class="brandName">MDL Store</div></div>
+  <div class="brand"><div class="brandMark"><img src="icons/mdl-logo.svg" alt="MDL"></div><div class="brandName">MDL APP STORE</div></div>
+<div class="mdlActivities" aria-label="Activités de la MDL">
+  <span>Espaces</span>
+  <span>Services</span>
+  <span>Animations</span>
+</div>
   <button class="iconBtn" onclick="toast('Notifications activées')">◉</button>
 </header>
 
 <div class="featuredWrap" id="featuredWrap">
   <div class="featuredTrack" id="featuredTrack">
-    <section class="featured one"><div class="featureContent"><span class="kicker">À la une</span><h1>Loop</h1><p>Le jeu grandeur nature qui transforme le lycée en terrain de jeu.</p><div class="featureMeta"><span>Appli MDL</span><span>1 248 ouvertures</span></div></div><div class="featureIcon fi1">LOOP</div></section>
-    <section class="featured two"><div class="featureContent"><span class="kicker">À la une</span><h1>SIIZ</h1><p>Une messagerie où la proximité change la taille des conversations.</p><div class="featureMeta"><span>Appli partenaire</span><span>389 ouvertures</span></div></div><div class="featureIcon fi2">SIIZ</div></section>
-    <section class="featured three"><div class="featureContent"><span class="kicker">À la une</span><h1>Café</h1><p>Une adresse locale à découvrir directement depuis le MDL Store.</p><div class="featureMeta"><span>Site partenaire</span><span>148 ouvertures</span></div></div><div class="featureIcon fi3">CAFÉ</div></section>
+    <section class="featured one"><div class="featureContent"><span class="kicker">À la une</span><h1>Loop</h1><p>Le jeu grandeur nature qui transforme le lycée en terrain de jeu.</p><div class="featureMeta"><span>Appli MDL</span><span>1 248 ouvertures</span></div></div><div class="featureIcon fi1"><img src="icons/loop.png" alt=""></div></section>
+    <section class="featured two"><div class="featureContent"><span class="kicker">À la une</span><h1>SIIZ</h1><p>Une messagerie où la proximité change la taille des conversations.</p><div class="featureMeta"><span>Appli partenaire</span><span>389 ouvertures</span></div></div><div class="featureIcon fi2"><img src="icons/siiz.png" alt=""></div></section>
+    <section class="featured three"><div class="featureContent"><span class="kicker">À la une</span><h1>Café</h1><p>Une adresse locale à découvrir directement depuis le MDL APP STORE.</p><div class="featureMeta"><span>Site partenaire</span><span>148 ouvertures</span></div></div><div class="featureIcon fi3">CAFÉ</div></section>
   </div>
 </div>
 <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
@@ -456,16 +461,16 @@ header{
 
 <script>
 const mdlApps=[
-{name:"Loop",cat:"game",tag:"Jeu",cls:"c1",desc:"Transforme le lycée en terrain de jeu.",views:1248,owner:"MDL",creators:"Yannick D.",rating:4.7,comments:18},
-{name:"Pink Rabbit",cat:"service",tag:"Service",cls:"c2",desc:"Un QR code, une nouvelle découverte à chaque scan.",views:936,owner:"MDL",creators:"Yannick D.",rating:4.5,comments:12},
-{name:"CHUT.E",cat:"service",tag:"Lecture",cls:"c5",desc:"Des microfictions courtes à lire et partager.",views:682,owner:"MDL",creators:"Yannick D.",rating:4.8,comments:9},
-{name:"Class Royale",cat:"game",tag:"Jeu",cls:"c3",desc:"Classes, cartes et défis au lycée.",views:771,owner:"MDL",creators:"Yannick D. · Élèves",rating:4.6,comments:21},
-{name:"P.",cat:"service",tag:"Service",cls:"c4",desc:"Le matching logement entre étudiants.",views:415,owner:"MDL",creators:"Yannick D.",rating:4.4,comments:7},
-{name:"Jury",cat:"service",tag:"Service",cls:"c6",desc:"Évaluer, voter et afficher les résultats.",views:529,owner:"MDL",creators:"Yannick D.",rating:4.3,comments:11}
+{name:"Loop",cat:"game",tag:"Jeu",cls:"c1",icon:"icons/loop.png",desc:"Transforme le lycée en terrain de jeu.",views:1248,owner:"MDL",creators:"Yannick D.",rating:4.7,comments:18},
+{name:"Pink Rabbit",cat:"service",tag:"Service",cls:"c2",icon:"icons/pink-rabbit.png",desc:"Un QR code, une nouvelle découverte à chaque scan.",views:936,owner:"MDL",creators:"Yannick D.",rating:4.5,comments:12},
+{name:"CHUT.E",cat:"service",tag:"Lecture",cls:"c5",icon:"icons/chut-e.png",desc:"Des microfictions courtes à lire et partager.",views:682,owner:"MDL",creators:"Yannick D.",rating:4.8,comments:9},
+{name:"Class Royale",cat:"game",tag:"Jeu",cls:"c3",icon:"icons/class-royale.png",desc:"Classes, cartes et défis au lycée.",views:771,owner:"MDL",creators:"Yannick D. · Élèves",rating:4.6,comments:21},
+{name:"P.",cat:"service",tag:"Service",cls:"c4",icon:"icons/p.png",desc:"Le matching logement entre étudiants.",views:415,owner:"MDL",creators:"Yannick D.",rating:4.4,comments:7},
+{name:"Jury",cat:"service",tag:"Service",cls:"c6",icon:"icons/jury.png",desc:"Évaluer, voter et afficher les résultats.",views:529,owner:"MDL",creators:"Yannick D.",rating:4.3,comments:11}
 ];
 const partnerApps=[
-{name:"SIIZ",cls:"c7",desc:"Messagerie géolocalisée",views:389,owner:"Yannick D.",creators:"Yannick D.",rating:4.6,comments:10},
-{name:"Zèbre",cls:"c8",desc:"Application partenaire",views:211,owner:"Collectif Zèbre",creators:"Collectif Zèbre",rating:4.2,comments:5},
+{name:"SIIZ",cls:"c7",icon:"icons/siiz.png",desc:"Messagerie géolocalisée",views:389,owner:"Yannick D.",creators:"Yannick D.",rating:4.6,comments:10},
+{name:"Zèbre",cls:"c8",icon:"icons/zebre.png",desc:"Application partenaire",views:211,owner:"Collectif Zèbre",creators:"Collectif Zèbre",rating:4.2,comments:5},
 {name:"WeekUp",cls:"c9",desc:"Organiser la semaine autrement",views:174,owner:"Partenaire",creators:"Équipe WeekUp",rating:4.1,comments:3},
 {name:"GOAT",cls:"c10",desc:"Projet partenaire",views:132,owner:"Partenaire",creators:"Équipe GOAT",rating:4.0,comments:2}
 ];
@@ -497,11 +502,18 @@ document.querySelectorAll(".tab").forEach(btn=>{
 
 function fmtViews(n){return n.toLocaleString("fr-FR")+" ouvertures"}
 
+function iconHTML(a, site=false){
+  if(site) return "↗";
+  if(a.icon) return `<img src="${a.icon}" alt="" draggable="false">`;
+  return a.name.substring(0,4);
+}
+
+
 function cardHTML(a,type){
   const site=type==="site";
   return `
   <div class="appCard" data-name="${a.name}" data-type="${type}">
-    <div class="cardIcon ${site?"siteIcon":a.cls||""}">${site?"↗":a.name.substring(0,4)}</div>
+    <div class="cardIcon ${site?"siteIcon":a.cls||""}">${iconHTML(a,site)}</div>
     <div class="cardText">
       <b>${a.name}</b>
       <p>${a.desc}</p>
@@ -558,7 +570,7 @@ function panelHTML(a){
     <div class="handle"></div>
     <div class="panelHero">
       <div class="panelHeroTop">
-        <div class="bigIcon ${a.type==="site"?"siteIcon":a.cls||""}">${a.type==="site"?"↗":a.name.substring(0,4)}</div>
+        <div class="bigIcon ${a.type==="site"?"siteIcon":a.cls||""}">${iconHTML(a,a.type==="site")}</div>
         <div class="panelTitle">
           <h2>${a.name}</h2>
           <div class="panelRating">★ ${a.rating}/5</div>
@@ -574,7 +586,7 @@ function morphHTML(a){
     <div class="morphHandle"></div>
     <div class="morphHero">
       <div class="morphTop">
-        <div class="morphIcon ${a.type==="site"?"siteIcon":a.cls||""}">${a.type==="site"?"↗":a.name.substring(0,4)}</div>
+        <div class="morphIcon ${a.type==="site"?"siteIcon":a.cls||""}">${iconHTML(a,a.type==="site")}</div>
         <div class="morphTitle">
           <b>${a.name}</b>
           <div class="morphRating">★ ${a.rating}/5</div>
@@ -986,5 +998,75 @@ if ("serviceWorker" in navigator && location.protocol !== "file:" && !location.h
 .tabs .tab{
   width:100% !important;
   min-width:0 !important;
+}
+</style>
+
+<style>
+.cardIcon img,
+.bigIcon img,
+.morphIcon img,
+.featureIcon img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  border-radius:inherit;
+}
+.cardIcon:has(img),
+.bigIcon:has(img),
+.morphIcon:has(img),
+.featureIcon:has(img){
+  padding:0 !important;
+  background:none !important;
+}
+</style>
+
+<style>
+.brandMark{
+  width:44px;
+  height:44px;
+  border-radius:0;
+  background:transparent;
+  color:inherit;
+  display:grid;
+  place-items:center;
+  transform:none;
+  overflow:visible;
+}
+.brandMark img{
+  width:40px;
+  height:40px;
+  display:block;
+  object-fit:contain;
+}
+.brandName{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.65px;
+}
+</style>
+
+<style>
+.mdlActivities{
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+  width:100%;
+}
+.mdlActivities span{
+  flex:1 1 0;
+  min-width:0;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:17px;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,.045);
+  font-family:'Montserrat',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:-.15px;
+  color:#111;
 }
 </style>
