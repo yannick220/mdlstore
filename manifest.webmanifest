@@ -1,10 +1,14 @@
 {
-  "name": "MDL Store",
-  "short_name": "MDL Store",
-  "description": "Le store des applications et partenaires de la MDL.",
+  "name": "MDL APP STORE",
+  "short_name": "MDL APP STORE",
+  "description": "Le store des applications de la MDL.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
   "background_color": "#f3f3f0",
   "theme_color": "#f3f3f0",
   "orientation": "portrait",
