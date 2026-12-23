@@ -1,4 +1,4 @@
-const CACHE_NAME = "mdl-app-store-v4";
+const CACHE_NAME = "mdl-app-store-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,8 @@ const ASSETS = [
   "./icons/jury.png",
   "./icons/loop.png",
   "./icons/mdl-logo.svg",
-  "./icons/p.png",
+  "./icons/alca.png",
+  "./icons/itok.png",
   "./icons/pink-rabbit.png",
   "./icons/siiz.png",
   "./icons/zebre.png"
